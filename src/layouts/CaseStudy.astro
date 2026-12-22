@@ -67,3 +67,33 @@ const { title, heading, project, skills, role, heroColor, next } = Astro.props;
   .next .label { margin-bottom: 12px; }
   .next:hover { text-decoration: underline; }
 </style>
+
+<script>
+  // Keep the screenshots static and offer the original file for native zoom.
+  for (const image of document.querySelectorAll<HTMLImageElement>("article img")) {
+    if (image.matches("header + img")) continue;
+    const link = document.createElement("a");
+    link.className = "full-image";
+    link.href = image.src;
+    link.textContent = "View full-size image";
+    link.setAttribute("aria-label", link.textContent + " — " + image.alt);
+    image.after(link);
+  }
+</script>
+
+<style is:global>
+  .full-image { display: none; }
+  @media (max-width: 849px) {
+    article img:has(+ .full-image):last-of-type, article img:has(+ .full-image) { margin-bottom: 0; }
+    .full-image {
+      display: flex;
+      width: fit-content;
+      min-height: 44px;
+      align-items: center;
+      margin: 4px auto 24px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-underline-offset: 3px;
+    }
+  }
+</style>

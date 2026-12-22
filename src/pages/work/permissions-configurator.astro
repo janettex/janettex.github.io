@@ -14,13 +14,13 @@ import CaseStudy from "../../layouts/CaseStudy.astro";
   showContact={false}
   next={{ title: "Dashboard Design System", href: "/work/dashboard-design-system", color: "#c8defe" }}
 >
-  <p slot="intro">As the Forma.ai product grew in complexity and the number of client users increases, the direct assignment of permissions to each user has become challenging to manage. The Permissions Configurator is a feature I worked on to efficiently manage permissions using Role-Based Access Control (RBAC) directly within the app.</p>
+  <p slot="intro">As the Forma.ai product grew in complexity and the number of client users increased, assigning permissions directly to each user became challenging to manage. The Permissions Configurator is a feature I worked on to efficiently manage permissions using Role-Based Access Control (RBAC) directly within the app.</p>
   <img slot="cover" class="wide" src="/images/permissions/cover.png" width="1740" height="1217" alt="User management screen with a panel for assigning groups to a user." />
 
   <section>
     <p class="label">Context and problem</p>
-    <h2>Directly assigning roles and it's associated permissions to each user was inefficient</h2>
-    <p>Forma.ai is a platform that provides insights into sales compensation and performance. Previously, permissions were configured through an external interface called Django. Admins had to manually assign roles to users and configures the associated permissions. As the app complexity increases, directly assigning roles to each user becomes difficult to manage.</p>
+    <h2>Directly assigning roles and their associated permissions to each user was inefficient</h2>
+    <p>Forma.ai is a platform that provides insights into sales compensation and performance. Previously, permissions were configured through an external interface called Django. Admins had to manually assign roles to users and configure the associated permissions. As the app complexity increases, directly assigning roles to each user becomes difficult to manage.</p>
   </section>
 
   <section>
@@ -50,7 +50,7 @@ import CaseStudy from "../../layouts/CaseStudy.astro";
   <section>
     <div class="question">
       <p class="label">Ideation</p>
-      <h2>How might we design to ensure users understands the impacts of managing groups and permissions for users?</h2>
+      <h2>How might we design to ensure users understand the impacts of managing groups and permissions for users?</h2>
       <p>A design challenge that came up was designing in a way that the user understood the context and impact of their actions of assigning or removing users from groups. The additional layer of groups also increases the complexity of knowing what permissions make up a role, and what roles make up a group. There are risks if a user assigns groups to the wrong users.</p>
     </div>
     <h3 class="label">Design ideals</h3>
@@ -58,7 +58,7 @@ import CaseStudy from "../../layouts/CaseStudy.astro";
       <li>Clear and intuitive user flows for assigning groups, managing roles, and configuring permissions.</li>
       <li>Flexibility to accommodate future features such as object-level permissions and user creation.</li>
     </ol>
-    <p>Establishing some key design goals helped shaped explorations of the experience. After some ideation, I narrowed down to two different flows, each with it’s own pros and cons to be considered.</p>
+    <p>Establishing some key design goals helped shape explorations of the experience. After some ideation, I narrowed down to two different flows, each with its own pros and cons to be considered.</p>
   </section>
 
   <section>
@@ -120,7 +120,7 @@ import CaseStudy from "../../layouts/CaseStudy.astro";
   ol { list-style-position: inside; padding: 0; }
   ul { list-style: "- "; padding-left: 1em; margin: 0; }
   img { width: 100%; margin: 40px auto 0; }
-  section + img:last-child { margin-bottom: 100px; }
+  section + img:last-of-type { margin-bottom: 100px; }
   .wide, .strip, .testing {
     max-width: none;
     width: min(96vw, 1500px);

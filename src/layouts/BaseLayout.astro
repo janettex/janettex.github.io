@@ -13,7 +13,7 @@ interface Props {
 }
 
 const { title, description, preview, fullWidth, heroColor, noindex } = Astro.props;
-const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const path = Astro.url.pathname.replace(/(?:\/index)?\.html$/, "").replace(/\/$/, "") || "/";
 const canonical = new URL(path, Astro.site);
 const image = preview && new URL(`/social/${preview}.png`, Astro.site);
 
