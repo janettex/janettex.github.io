@@ -1,11 +1,20 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+const legacyPaths = Object.keys(import.meta.glob(["./about.astro", "./work/*.astro"]))
+  .map(file => file.slice(1).replace(/\.astro$/, "/"));
 ---
 <BaseLayout
   title="Page not found | Janette Xiao"
   description="This page could not be found. Return to Janette Xiao’s product design portfolio."
   noindex
 >
+  <!-- GitHub Pages serves this document for bookmarks from the first deployment. -->
+  <script define:vars={{ legacyPaths }}>
+    const { pathname, search, hash } = window.location;
+    if (legacyPaths.includes(pathname)) {
+      window.location.replace(pathname.slice(0, -1) + search + hash);
+    }
+  </script>
   <section>
     <h1>404 — Page not found</h1>
     <p>This page may have moved or no longer exists.</p>
