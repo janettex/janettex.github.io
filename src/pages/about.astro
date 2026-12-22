@@ -1,0 +1,54 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const skills = ["Product Discovery", "Interaction Design", "Design Systems", "Visual Design", "Data Visualization", "Accessibility"];
+---
+<BaseLayout
+  title="About Janette Xiao | Product Designer"
+  description="Learn about my experience designing products at Lightspeed and Forma.ai, my design education and the skills I bring to product teams."
+  preview="about"
+>
+  <article>
+    <header>
+      <h1>Hello – I’m Janette <span aria-hidden="true">☻</span></h1>
+      <p>What excites me about design is the ability to simplify complex problems and transform them into intuitive interfaces. I strive to craft meaningful digital experiences that resonate on a deeper level, impacting and enhancing the lives of users.</p>
+      <p>Most recently, I designed insights and AI-powered discovery experiences for brands and retailers at <a href="https://www.lightspeedhq.com/">Lightspeed</a>. Previously, I worked at <a href="https://www.forma.ai/">Forma.ai</a>, designing dashboards and internal tools for sales compensation.</p>
+      <p>While I'm not designing – you can find me at a yoga class, planning my next travel or chasing sunsets 🌅</p>
+    </header>
+    <section>
+      <h2>Experience</h2>
+      <p><strong>Lightspeed</strong>Product Designer II<small>2024 – 2026</small></p>
+      <p><strong>Forma.ai</strong>Product Designer<small>2020 – 2023</small></p>
+      <p><strong>IDENTOS</strong>UX/UI Design Intern<small>2019</small></p>
+    </section>
+    <section>
+      <h2>Education</h2>
+      <p class="wide"><strong>York University &amp; Sheridan College</strong>Bachelor of Design (Honours)<small>2020</small></p>
+    </section>
+    <section>
+      <h2>Skills</h2>
+      <ul class="wide">
+        {skills.map(skill => <li>{skill}</li>)}
+      </ul>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  article { max-width: 920px; margin: clamp(48px, 9vw, 128px) auto; }
+  header { padding: 0 2% clamp(48px, 6vw, 88px); border-bottom: 1px solid var(--line); }
+  h1, h2, p, ul { margin: 0; }
+  header p { margin-top: 26px; color: var(--muted); }
+  a { text-underline-offset: 2px; }
+  section { display: grid; gap: 20px; padding: 54px 2% 0; }
+  h2 { font-size: 1.625rem; }
+  strong, small { display: block; }
+  strong { font-weight: 600; }
+  small { color: var(--muted); font-size: 0.875rem; }
+  ul { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+  li { border: 1px solid; border-radius: 2rem; background: #fff5fc; padding: 4px 12px; font-size: 0.875rem; }
+  @media (min-width: 850px) {
+    section { grid-template-columns: repeat(4, 1fr); }
+    .wide { grid-column: 2 / -1; }
+  }
+</style>

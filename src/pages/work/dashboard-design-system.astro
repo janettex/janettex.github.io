@@ -1,0 +1,113 @@
+---
+import CaseStudy from "../../layouts/CaseStudy.astro";
+import DocumentationGallery from "../../components/DocumentationGallery.astro";
+---
+<CaseStudy
+  title="Dashboard Design System at Forma.ai"
+  description="How I led the design of a shared library of charts, tables and dashboard patterns for designers, engineers and customer operations teams."
+  preview="design-system"
+  heading="Dashboard Design System"
+  project="Forma.ai | 2022-2023"
+  skills="Defining design system structure, requirements, design of components, testing, support through launch"
+  role="Product designer working with 2 designers and 3 engineers."
+  users="Internal teams – designers, engineers, customer operations."
+  heroColor="#fbe0af"
+  showContact={false}
+  next={{ title: "Permission Configurator", href: "/work/permissions-configurator", color: "#fff3c5" }}
+>
+  <p slot="intro">The dashboard design system is a component and pattern library created as a shared resource for designers, developers and customer teams. My role involved leading the efforts to define the overall structure and components of the design system.</p>
+  <img slot="cover" class="cover" src="/images/design-system/cover.png" width="2106" height="1276" alt="Stacked bar chart overlaid on dashboard tables and a progress indicator." />
+
+  <section>
+    <p class="label">Background</p>
+    <h2>Dashboards were inconsistent across the product, each custom designed to a client's needs</h2>
+    <p>Forma.ai dashboards are primarily used by sales reps and sales manager to review their performance. It helps them make informed choices by displaying metrics such as how much attainment they need to reach their quota, how they are performing over the past year, or which product quotas are doing well.</p>
+    <p>At the time, each dashboard was custom designed to adhere to each client’s custom needs. The experience was inconsistent across the dashboards. Customer teams had troubles with understanding what goes into a dashboard as well as which types of charts and widgets to use. As we continued to scale, it was becoming increasingly important to reach a cohesive product experience.</p>
+  </section>
+
+  <section>
+    <p class="label">Solution</p>
+    <h2>Introducing a dashboard design system</h2>
+    <p>To address this, I brought up the idea of introducing a dedicated design system for dashboards. The core design system included guidelines and principles for foundational components which fed into the new dashboard design system. With every new client onboarded, the design system would evolve with each problem and use case discovered.</p>
+    <img class="core" src="/images/design-system/core.png" width="616" height="360" alt="The core design system supplies foundations for dashboard patterns, chart components and page templates." />
+    <h3 class="label">Objectives</h3>
+    <ol>
+      <li>Visual and functional consistency across dashboards</li>
+      <li>Increased alignment for efficient collaboration between designers, engineers and customer operations</li>
+      <li>Improve quality of user experience, adhering to dashboard best practices</li>
+    </ol>
+  </section>
+
+  <section>
+    <p class="label">Target audience</p>
+    <h2>Creating alignment across teams</h2>
+    <p>The dashboard design system in the initial stages found it's home in Figma, providing easy access for designers, engineers and customer operation teams. As the design team thought of future iterations to our design systems, we considered the potential benefits of integrating the design system with Storybook, contemplating how this combination could further enhance our development workflow and overall user experience.</p>
+    <img src="/images/design-system/audience.png" width="1254" height="540" alt="Designers, engineers and customer operations share a common vocabulary for dashboards." />
+  </section>
+
+  <section>
+    <p class="label">Ideation</p>
+    <h2>Creating the building blocks</h2>
+    <p>The components created were based off of the atomic design principles, as the core design system was too. The dashboard design system was mostly composed of larger blocks – molecules, organisms, templates and pages related to dashboards. Atoms such as typography were used from the core library. Additional colour palettes were also built to better suit data visualizations for accessibility.</p>
+    <img src="/images/design-system/overview.png" width="1073" height="478" alt="Diagram of how core design elements combine into dashboard components and templates." />
+  </section>
+
+  <section>
+    <p class="label">Guidelines</p>
+    <h2>Dashboards</h2>
+    <p>With an established first version of the library, each new client dashboard created utilized components and patterns from the system. These are some of the documentation surrounding dashboard layouts and cards.</p>
+  </section>
+  <DocumentationGallery name="dashboards" />
+
+  <section>
+    <p class="label">Components</p>
+    <h2>Charts</h2>
+    <p>Charts are broken up into distinct types, focusing on part-to-whole representations, trends and comparisons. Conducting research on existing chart design systems and an audit of all our chart cases provided insights to identify the best categorization method.</p>
+  </section>
+  <DocumentationGallery name="charts" />
+
+  <section>
+    <p class="label">Components</p>
+    <h2>Go Gets and Tables</h2>
+    <p>Go Gets are fundamental widgets in displaying attainment and target metrics, typically displayed on the performance page. Tables house transaction level detail information and are the most commonly used component. Having detailed documentation and examples of these widgets used allowed our team to implement quickly with more consistency.</p>
+  </section>
+  <DocumentationGallery name="tables" />
+
+  <section>
+    <p class="label">Maintenance</p>
+    <h2>Monthly design system meetings, #design-systems-feedback</h2>
+    <p>The design team established a cadence of monthly design meetings, open to all teams, which allowed for the validation of new or changed components and provided a forum for questions and feedback. In these monthly meetings, we discussed both the core and dashboard systems, in which I was in charge of managing updates, conversations and feedback relating to any component of the dashboard systems. These forums and discussions were expanded upon in our created Slack Channels in order to facilitate further discussions and feedback. This showed the open and fluid teamwork between the product and engineering team.</p>
+  </section>
+
+  <section>
+    <p class="label">Challenges</p>
+    <h2>Flexibility &lt;-&gt; Customization</h2>
+    <p>Finding the right balance between providing flexibility in components while ensuring customization options.</p>
+    <h2>Categorizing and naming components</h2>
+    <p>Establishing a coherent naming taxonomy and information architecture for diverse widget types.</p>
+    <h2>Adoption of the system</h2>
+    <p>Achieving widespread adoption of the design system across clients and aligning existing components.</p>
+  </section>
+
+  <section>
+    <p class="label">Reflection</p>
+    <h2>Impact and next steps</h2>
+    <p>Design systems are an ongoing process that will continue to grow and scale with the product. Setting up the foundations of this dashboard design system and providing access to various internal teams, has successfully spread awareness throughout the company. Since the launch, there's been an increase in efficiency and alignment between design and development when onboarding new client dashboards. Internal teams have actively participated in providing feedback on dashboards through the design system channels and meetings.</p>
+    <p>Looking forward, the next steps involve building processes to maintain the components and overall system, adapting to emerging use cases. This approach aims to keep the system responsive and ready to evolve alongside the evolving needs of the users and product.</p>
+  </section>
+</CaseStudy>
+
+<style>
+  .cover { width: min(90vw, 1340px); max-width: none; margin-inline: calc(50% - min(45vw, 670px)); }
+  section { max-width: 920px; margin: clamp(80px, 10vw, 150px) auto 0; }
+  section:last-child { padding-bottom: clamp(100px, 16vw, 240px); }
+  p { margin: 0; }
+  p + p { margin-top: 26px; }
+  .label { text-transform: uppercase; font: 700 0.8125rem/1.6 var(--body-font); }
+  h2 { font-size: clamp(1.375rem, 3vw, 1.625rem); line-height: 1.5; margin: 12px 0; overflow-wrap: anywhere; }
+  section img { width: 100%; margin: 40px auto 0; }
+  .core { max-width: 540px; }
+  h3 { text-align: center; margin-top: 72px; }
+  ol { max-width: 760px; margin: 14px auto; padding: 0; list-style-position: inside; font-size: 1.25rem; }
+  li + li { margin-top: 12px; }
+</style>

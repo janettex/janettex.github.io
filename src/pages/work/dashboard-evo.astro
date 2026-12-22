@@ -1,0 +1,140 @@
+---
+import CaseStudy from "../../layouts/CaseStudy.astro";
+---
+<CaseStudy
+  title="Dashboard Evolution at Forma.ai"
+  description="How I designed a dashboard builder so customer operations teams could create and maintain client dashboards without engineering help."
+  preview="dashboard-evolution"
+  heading="Dashboard Evolution"
+  project="Forma.ai | 2023"
+  skills="End to end design process: discovery, user research, requirements, design, testing, support through launch"
+  role="Product designer working with engineer manager and 3 engineers."
+  users="Internal teams – customer operations and engineers."
+  heroColor="#ecd6ff"
+  showContact={false}
+  next={{ title: "Wholesale Insights", href: "/work/lightspeed", color: "#ecd6ff" }}
+>
+  <div slot="intro">
+    <p>Dashboard Evolution is a configuration tool designed to allow Forma.ai's internal teams to create and maintain client dashboards without the need of developers.</p>
+    <p>At the time, 80% of dashboards were hard coded and each change took a lot of manual effort. We set out to design a configuration tool to make it easier and faster to create and maintain dashboards.</p>
+  </div>
+  <img slot="cover" class="wide" src="/images/dashboard-evo/cover-dashboard-evo.png" width="2106" height="1276" alt="Performance dashboard with a commission summary chart and a widget configuration panel." />
+
+  <section>
+    <p class="label">Problem statement</p>
+    <h2>How might we allow internal teams create and maintain dashboards without the help of engineers?</h2>
+    <p>Creation and maintenance of dashboards depended a lot on development teams for their time and resources. Changes were often requested from clients after launching, requiring additional efforts to maintain. The dashboard experience also varied from client to client which required unique logic for each one.</p>
+    <h3 class="label">Business value</h3>
+    <ol>
+      <li>Creation and maintenance of dashboards by Customer Ops</li>
+      <li>Consistent and faster dashboard implementations without custom front end logic</li>
+    </ol>
+    <p>By creating a dashboard configurator, we set out to standardize widgets along with giving the ability to customer ops to set them up themselves.</p>
+  </section>
+
+  <section>
+    <p class="label">Challenge</p>
+    <h2>Inconsistent UX across existing dashboards</h2>
+    <p>There were many inconsistencies and custom designs used throughout the dozen or so existing client dashboards. Many widgets and patterns were used in only a handful of dashboards. A thorough <strong>audit</strong> was done to identify these differences and inform what types of widgets to include. A challenge was figuring out what the standard of each widget looked like and how a user can configure it with the configurator.</p>
+    <div class="examples">
+      <figure>
+        <img src="/images/dashboard-evo/filters.png" width="502" height="518" alt="Date dropdown and radio buttons for filtering charts." />
+        <figcaption>Inconsistencies with filtering on data visualizations</figcaption>
+      </figure>
+      <figure>
+        <img src="/images/dashboard-evo/transactions.png" width="714" height="469" alt="Commissions table and detailed reports tab." />
+        <figcaption>Transaction tables located in subpages vs. slideouts accessed through links from the main dashboard</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">Strategy</p>
+    <h2>Finding the right balance</h2>
+    <div class="tradeoffs"><span>Flexibility ↔️ Consistency</span><span>Customization ↔️ Templates</span></div>
+    <p>Another challenge was balancing the flexibility with consistency. We had to establish how much customization to allow for, that sufficed what Customer Ops was looking for their clients while <strong>balancing it with a consistent dashboard experience</strong>. We first started with providing configurations that would have the greatest impact and be utilized the most.</p>
+  </section>
+
+  <section>
+    <p class="label">Strategy</p>
+    <h2>Phases approach to incrementally add functionality</h2>
+    <p>The requirements for each phase was formed with a technical approach from the engineer manager. Each phase added on to the previous phase with additional functionality. In parallel, developers that were working on creating the configurations of the widgets also worked on the standardization and templates for them.</p>
+  </section>
+  <img src="/images/dashboard-evo/phase-requirements.png" width="1696" height="655" alt="Roadmap from developer setup through dashboard configuration and post-launch improvements." />
+
+  <section>
+    <p class="label">Phase 2 - Information architecture</p>
+    <h2>Align on dashboard terminology and hierarchy</h2>
+    <p>Establishing set terminology on what each part of the dashboard is helped with being aligned in feedback sessions and maintain consistency throughout the configurator. A requirement was a client could have multiple dashboards. Each dashboard included pages with multiple widgets. Current dashboards did not have the notion of hubs – which was to be introduced in the future phase 4. The idea of hubs was later scrapped altogether.</p>
+  </section>
+  <img class="wide" src="/images/dashboard-evo/taxonomy.png" width="1307" height="586" alt="Hierarchy of hubs, dashboards, pages and widgets mapped to the interface." />
+
+  <section>
+    <p class="label">Phase 2 - Iterations</p>
+    <h2>Iterating on a flexible layout to accommodate for all phases</h2>
+    <p>The approach we took was focusing on the next phase of the project was strategic, considering the feature's evolution from its current phase to the final iteration. Because of the lack of certainty in requirements for the future, we focused on refining the closest phase first while leaving room for change as the project went on.</p>
+    <p>Iterations tried were using existing features layouts such as an existing other feature, Form Builder, and Forms, which both accomplished similar objectives of configuring a layout.</p>
+  </section>
+  <img class="wide" src="/images/dashboard-evo/ideation.png" width="5104" height="2670" alt="Layout explorations comparing a form builder with a guided configuration flow." />
+
+  <section>
+    <p class="label">Phase 2 - Testing and feedback</p>
+    <h2>Arriving at the layout</h2>
+    <p>Through discussions with the design manager, PM and engineer, we decided to focus on this iteration. The approach came from identifying the future vision of where we want to get to, and stripping away elements to result in the Phase 2 iteration.</p>
+    <p>Upon ideating further with the same layout, we realized the complexity and (large aspect) of this project required it’s own set of feature requirements and given an experience that fully catered to it’s needs.</p>
+  </section>
+  <img class="wide" src="/images/dashboard-evo/phase2-finalphase.png" width="4017" height="1607" alt="Phase 2 dashboard editor compared with the planned editor for future phases." />
+
+  <section>
+    <p class="label">Phase 3</p>
+    <h2>Organizing widgets IA</h2>
+    <p>Once the layout was planned, the next big challenge was coming up with how to best organize the widgets and what configurations to include. I noted down common configurations across widgets, which typically were in the same widget category.</p>
+    <p>Throughout the process, we got frequent feedback from customer operation team members to ensure it continued to match their mental model of how to configure a dashboard and where to locate a widget. I also iterated on whether we should organize widgets by it’s use vs. what it is literally. Upon receiving feedback, we decided to order them by the type of widget which gave flexibility in potential uses in other parts of the app.</p>
+  </section>
+  <img class="wide" src="/images/dashboard-evo/widgetsia.png" width="1066" height="547" alt="Widget inventory grouped by type with shared configuration options." />
+
+  <section>
+    <p class="label">Phase 4 onwards</p>
+    <h2>Putting it all together</h2>
+    <p>After organizing the widget types, I began creating configurations for the most common widgets. To decide on what to include, we got feedback on what was the most common configurations used.</p>
+  </section>
+  <img class="wide" src="/images/dashboard-evo/configurations.png" width="2892" height="1727" alt="Global filter, Go Get, metric, stacked bar chart, line chart and table widgets alongside their configuration controls." />
+
+  <section>
+    <p class="label">Phase 4 onwards</p>
+    <h2>Continuous feedback loop as phases continued</h2>
+    <p>Upon establishing the main configurator experience in phase 3 and having some widget configurations be implemented, I had been continuing to design the rest of the widget configurations.</p>
+    <p>Bi-weekly feedback sessions/forum was held with those interested in hearing about the progress and new features of configurator. It was a space where we gathered feedback since the configurator was being used with a few of the current clients and all new existing clients.</p>
+  </section>
+
+  <section>
+    <p class="label">Reflection</p>
+    <h2>In conclusion</h2>
+    <p>Although I did not get to see the end product become fully rolled out, the configurator allowed for the majority of widgets to be configured. As of June 2023, phases 2 and 3 were shipped with 50% of clients being successfully migrated with their dashboards being maintained with Dashboard Evo. The rest of the clients were awaiting specific widget configurations which were being implemented and designed. We received lots of positive feedback from users with excitement on the release of additional widgets to be configured.</p>
+    <p>Reflecting back, a big learning was designing for an end state feature with a phased approach and with uncertainty of requirements especially in future phases. It was also challenging finding a balance between standardization and customization of widgets.</p>
+  </section>
+</CaseStudy>
+
+<style>
+  section { max-width: 920px; margin: clamp(80px, 10vw, 150px) auto 0; }
+  section:last-child { padding-bottom: clamp(80px, 10vw, 150px); }
+  p, figure { margin: 0; }
+  p + p { margin-top: 26px; }
+  .label { text-transform: uppercase; font: 700 0.8125rem/1.6 var(--body-font); }
+  h2 { font-size: 1.625rem; line-height: 1.5; margin: 12px 0; }
+  h3 { margin: clamp(48px, 8vw, 120px) 0 0; }
+  ol { padding-left: 1.25em; font-size: 1.25rem; }
+  li + li { margin-top: 12px; }
+  .examples { display: grid; gap: 32px; margin-top: 18px; }
+  @media (min-width: 700px) {
+    .examples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  figcaption { margin-top: 12px; color: var(--muted); }
+  .tradeoffs { display: flex; justify-content: center; gap: 16px 40px; flex-wrap: wrap; margin: 48px auto; font-size: clamp(1rem, 2vw, 1.25rem); }
+  img { width: 100%; }
+  section + img { margin-top: 36px; }
+  .wide { width: min(100%, 1310px); }
+  @media (min-width: 1238px) {
+    .wide { width: min(94vw, 1310px); max-width: none; margin-inline: calc(50% - min(47vw, 655px)); }
+  }
+</style>

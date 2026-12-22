@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout
+  title="Page not found | Janette Xiao"
+  description="This page could not be found. Return to Janette Xiao’s product design portfolio."
+  noindex
+>
+  <section>
+    <h1>404 — Page not found</h1>
+    <p>This page may have moved or no longer exists.</p>
+    <a href="/">Back to Work →</a>
+  </section>
+</BaseLayout>
+
+<style>
+  section { margin: 16vh auto; text-align: center; }
+  p { color: var(--muted); }
+  a { display: inline-block; margin-top: 16px; text-underline-offset: 4px; }
+</style>

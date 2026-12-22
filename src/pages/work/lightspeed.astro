@@ -1,0 +1,69 @@
+---
+import CaseStudy from "../../layouts/CaseStudy.astro";
+---
+<CaseStudy
+  title="Wholesale Insights at Lightspeed"
+  description="How I designed order trends and AI-powered recommendations to help retailers discover products and make buying decisions on NuORDER."
+  preview="wholesale-insights"
+  heading="Smarter wholesale buying with insights"
+  project="Lightspeed | 2024-2026"
+  skills="Discovery, product design, user research"
+  role="Product Designer II on Wholesale Insights team"
+  heroColor="#9dc4e5"
+  next={{ title: "Dashboard Design System", href: "/work/dashboard-design-system", color: "#c8defe" }}
+>
+  <p slot="intro">At <strong>Lightspeed</strong>, I designed data experiences for NuORDER, a B2B wholesale platform connecting brands and retailers. Across product discovery, purchasing insights, and brand analytics, I partnered with product, engineering, and data teams to make complex information more useful in everyday workflows.</p>
+  <img slot="cover" class="cover" src="/images/lightspeed/cover-image.png" width="2123" height="1185" alt="A shirt alongside sales by order type, top categories and size trends." />
+
+  <section>
+    <div class="copy">
+      <p class="label">Order Trends</p>
+      <h2>Turn order history into useful context</h2>
+      <p>Order Trends brings order patterns into the buying experience. Retailers often rely on brand reps and their own sales history, with limited visibility into broader market trends. We saw an opportunity to use aggregated wholesale purchasing data to help retailers identify trending products and make more confident buying decisions.</p>
+    </div>
+    <img src="/images/lightspeed/order-trends.png" width="2285" height="1263" alt="Order Trends shows top ordered products and size demand alongside the NuORDER catalog." />
+    <div class="copy columns">
+      <div>
+        <h3>Design</h3>
+        <p>Added purchasing insights within existing ordering workflows, helping retailers identify a brand’s top ordered products, categories, colours and and size-level purchasing patterns.</p>
+      </div>
+      <div>
+        <h3>Impact</h3>
+        <p>An A/B test conducted within three months of launch showed a <strong>12.6% increase in average order value</strong>. Following the rollout to brands, overall revenue increased by <strong>$17M</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="copy">
+      <p class="label">Product recommendations</p>
+      <h2>Make discovery more relevant with recommendations</h2>
+      <p>Retailers often arrive on NuORDER knowing what they want to buy. We explored how AI-powered recommendations could help them discover additional products across the wholesale buying journey.</p>
+    </div>
+    <img src="/images/lightspeed/product-recommendations.png" width="2000" height="1224" alt="Suggested for you carousel with four recommended shirts and an explanation of the AI suggestions." />
+    <div class="copy columns">
+      <div>
+        <h3>Work</h3>
+        <p>Designed recommendation experiences for the marketplace homepage and product detail pages. Defined the placement, AI cues, and product cards.</p>
+      </div>
+      <div>
+        <h3>Impact</h3>
+        <p>Following the launch, “Suggested for you” became the most clicked on carousel on the marketplace homepage.</p>
+      </div>
+    </div>
+  </section>
+</CaseStudy>
+
+<style>
+  p { margin: 0; }
+  .cover { width: min(100%, 980px); margin: 0 auto clamp(72px, 10vw, 150px); }
+  .copy { max-width: 920px; margin-inline: auto; }
+  .label { font-weight: 700; font-size: 0.8125rem; text-transform: uppercase; margin-bottom: 12px; }
+  h2, h3 { font-size: 1.625rem; margin: 0 0 12px; }
+  section img { width: 100%; margin-block: clamp(36px, 5vw, 76px); }
+  .columns { display: grid; gap: 28px; }
+  @media (min-width: 720px) {
+    .columns { grid-template-columns: 1fr 1fr; }
+  }
+  section + section { margin-top: clamp(100px, 16vw, 240px); }
+</style>

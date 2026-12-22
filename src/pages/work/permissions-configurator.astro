@@ -1,0 +1,131 @@
+---
+import CaseStudy from "../../layouts/CaseStudy.astro";
+---
+<CaseStudy
+  title="Permissions Configurator at Forma.ai"
+  description="How I designed a role-based permissions tool to help internal teams manage users, groups and access in Forma.ai."
+  preview="permissions"
+  heading="Permissions Configurator"
+  project="Forma.ai | 2022"
+  skills="End to end design process: discovery, user research, requirements, design, testing."
+  role="Product designer working with PM and 2 engineers."
+  users="Internal teams – customer operations and engineers."
+  heroColor="#c2e9e1"
+  showContact={false}
+  next={{ title: "Dashboard Design System", href: "/work/dashboard-design-system", color: "#c8defe" }}
+>
+  <p slot="intro">As the Forma.ai product grew in complexity and the number of client users increases, the direct assignment of permissions to each user has become challenging to manage. The Permissions Configurator is a feature I worked on to efficiently manage permissions using Role-Based Access Control (RBAC) directly within the app.</p>
+  <img slot="cover" class="wide" src="/images/permissions/cover.png" width="1740" height="1217" alt="User management screen with a panel for assigning groups to a user." />
+
+  <section>
+    <p class="label">Context and problem</p>
+    <h2>Directly assigning roles and it's associated permissions to each user was inefficient</h2>
+    <p>Forma.ai is a platform that provides insights into sales compensation and performance. Previously, permissions were configured through an external interface called Django. Admins had to manually assign roles to users and configures the associated permissions. As the app complexity increases, directly assigning roles to each user becomes difficult to manage.</p>
+  </section>
+
+  <section>
+    <p class="label">Solution</p>
+    <h2>Introduce RBAC model to improve permission management and to use internally in the app</h2>
+    <p>To address this problem, Permissions Configurator introduces an additional layer of “groups” and allows configuration within the app. It aims to improve the current process of configuring permissions with Role-Based Access Control (RBAC). RBAC allows organizations to assign varying levels of access to employees based on their roles and responsibilities, ensuring data security and limiting access to information and actions relevant to their jobs.</p>
+    <img src="/images/permissions/rbac-model.png" width="1114" height="336" alt="Relationships between users, groups, roles and permissions." />
+  </section>
+
+  <section>
+    <p class="label">Impact</p>
+    <h2>Simplifies management of permissions and provides users with more granular control</h2>
+    <p>Users can assign groups to individuals and define the roles and associated permissions within each group. This new approach simplifies the management of permissions and provides more granular control over user access. It makes permissions management more efficient, reducing the need for developer involvement, and allow for testing of user permissions.</p>
+    <p>The first release of the configurator required the ability to create groups and roles. Users and permissions were non-editable to start with, using predefined values. The ability to create users and permissions were for a future phase.</p>
+  </section>
+  <img class="strip" src="/images/permissions/solution.png" width="3706" height="2132" alt="Two rows of configurator screens showing user, group and role management." />
+
+  <section>
+    <p class="label">Discovery</p>
+    <h2>Research and interviews conducted defined the core user flow and requirements</h2>
+    <p>Visual research was conducted to understand how permissions systems worked in other products. This research, along with user interviews, helped define the core user flows and requirements.</p>
+    <p>Interviews with the internal team informed us the ways they currently manage permissions – mainly assigning or removing groups to users individually. We also got feedback on abilities they think would be helpful, such as batch assigning roles to users.</p>
+    <p>Upon introducing the new model, we realized there was some confusion around the groups vs. roles and is something we need to make sure is clear in this feature.</p>
+    <img src="/images/permissions/system-map.png" width="1104" height="668" alt="System map showing how administrators move between users, groups and roles." />
+  </section>
+
+  <section>
+    <div class="question">
+      <p class="label">Ideation</p>
+      <h2>How might we design to ensure users understands the impacts of managing groups and permissions for users?</h2>
+      <p>A design challenge that came up was designing in a way that the user understood the context and impact of their actions of assigning or removing users from groups. The additional layer of groups also increases the complexity of knowing what permissions make up a role, and what roles make up a group. There are risks if a user assigns groups to the wrong users.</p>
+    </div>
+    <h3 class="label">Design ideals</h3>
+    <ol>
+      <li>Clear and intuitive user flows for assigning groups, managing roles, and configuring permissions.</li>
+      <li>Flexibility to accommodate future features such as object-level permissions and user creation.</li>
+    </ol>
+    <p>Establishing some key design goals helped shaped explorations of the experience. After some ideation, I narrowed down to two different flows, each with it’s own pros and cons to be considered.</p>
+  </section>
+
+  <section>
+    <p class="label">Option 1</p>
+    <h2>Using separate pages for users, groups and roles</h2>
+    <p>The first flow had users, groups, and roles all managed in separate pages. It used a common pattern in the app of navigating from a list in a table to a detailed page. It reinforced the concept of permissions being tied to one or more roles, and roles tied to one or more groups. Some cons with this is the user may lose context because of the many pages and lose context of what permissions make a role when looking at a groups page.</p>
+  </section>
+  <img src="/images/permissions/flow1.png" width="1339" height="877" alt="First prototype linking separate list and detail pages for users, groups and roles." />
+
+  <section>
+    <p class="label">Option 2</p>
+    <h2>Compiling list of groups and details of a group in one view</h2>
+    <p>Another direction explored was maximizing the space and giving more visibility to the list of groups and the users and roles that belong to them. This brings the context knowledge to the user of what other groups they have. It also makes it easier to switch between them. Some cons are that it can get cluttered, especially when there is a long list of groups.</p>
+  </section>
+  <img src="/images/permissions/flow2.png" width="1126" height="588" alt="Second prototype showing the group list beside the selected group’s details." />
+
+  <section>
+    <p class="label">User feedback</p>
+    <h2>Tested two directions with internal users</h2>
+    <p>To inform us on which direction to take, feedback was collected on both flows. We tested with both Customer Ops and developers. A mix of people liked option 1 with having the groups and roles on individual pages, while others liked option 2 of a compiled view.</p>
+    <p>We identified some areas of improvement based on feedback.</p>
+    <ul>
+      <li>Users had trouble adding a permission into role, while they are in the groups page</li>
+      <li>Confusion on the permissions page on the content and implications of them</li>
+    </ul>
+  </section>
+  <img class="testing" src="/images/permissions/user-testing.png" width="1183" height="602" alt="Interview notes grouped by theme and prototype." />
+
+  <section>
+    <p class="label">Changes</p>
+    <h2>Updated flows and last minute changes on permissions page</h2>
+    <p>While collaborating with the PM and developer to see if it was feasible, we discovered that the permissions were a lot more complex than we thought. Permissions could be nested, as well as the actions for each permissions did not fit neatly in the categories we anticipated. The result was going back to a picker design pattern that was efficient and accommodated many permissions and had space for a description.</p>
+  </section>
+  <img class="wide" src="/images/permissions/updated-flow.png" width="1383" height="518" alt="Updated permissions picker with nested actions and descriptions." />
+
+  <section>
+    <p class="label">Final screens</p>
+    <h2>Users and Groups</h2>
+    <p>The end result had groups and roles on separate screens, as well as space for permissions.</p>
+  </section>
+  <img src="/images/permissions/user-groups.png" width="952" height="654" alt="Annotated final screens for viewing users and managing group members." />
+
+  <section>
+    <p class="label">Final screens</p>
+    <h2>Roles and Permissions</h2>
+  </section>
+  <img src="/images/permissions/roles-permissions.png" width="914" height="531" alt="Annotated role editor showing the permissions assigned to a role." />
+</CaseStudy>
+
+<style>
+  :global(main):has(.strip) { overflow-x: clip; }
+  section { max-width: 920px; margin: clamp(80px, 10vw, 150px) auto 0; }
+  p { margin: 0; }
+  p + p { margin-top: 26px; }
+  .label { text-transform: uppercase; font: 700 0.8125rem/1.6 var(--body-font); }
+  h2, ol { font: 400 clamp(1.375rem, 3vw, 1.625rem)/1.5 var(--heading-font); margin: 12px 0; }
+  .question { max-width: 560px; }
+  h3 { margin: clamp(56px, 8vw, 120px) 0 0; }
+  ol { list-style-position: inside; padding: 0; }
+  ul { list-style: "- "; padding-left: 1em; margin: 0; }
+  img { width: 100%; margin: 40px auto 0; }
+  section + img:last-child { margin-bottom: 100px; }
+  .wide, .strip, .testing {
+    max-width: none;
+    width: min(96vw, 1500px);
+    margin-inline: calc(50% - min(48vw, 750px));
+  }
+  .testing { width: min(94vw, 1320px); margin-inline: calc(50% - min(47vw, 660px)); }
+  .strip { width: 100vw; margin-inline: calc(50% - 50vw); }
+</style>

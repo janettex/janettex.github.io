@@ -1,0 +1,83 @@
+---
+const galleries = {
+  dashboards: [
+    [
+      { file: "dashboards-1", width: 816, height: 683, alt: "Dashboard layout and annotations" },
+      { file: "dashboards", width: 816, height: 492, alt: "Navigation tabs and dashboard links" },
+    ],
+    [
+      { file: "dashboards-2", width: 846, height: 175, alt: "Section heading guidelines" },
+      { file: "interaction", width: 846, height: 710, alt: "Widget interaction examples" },
+    ],
+    [
+      { file: "dashboards-4", width: 816, height: 608, alt: "Card sizes and spacing" },
+      { file: "dashboards-3", width: 816, height: 381, alt: "Card layout examples" },
+    ],
+  ],
+  charts: [
+    [
+      { file: "chart-anatomy-02", width: 1224, height: 1482, alt: "Chart anatomy and chart types" },
+      { file: "chart-anatomy-01", width: 1224, height: 1249, alt: "Colour palettes for data visualizations" },
+      { file: "trends-1", width: 1224, height: 1026, alt: "Line chart examples" },
+      { file: "trends", width: 1224, height: 710, alt: "Sparklines in tables" },
+    ],
+    [
+      { file: "chart-anatomy-2-03", width: 1224, height: 1041, alt: "Legend placement and area charts" },
+      { file: "chart-anatomy-2-02", width: 1224, height: 483, alt: "Tooltip examples" },
+      { file: "chart-anatomy-2-01", width: 1224, height: 837, alt: "Labelled data in bar charts" },
+      { file: "part-to-whole", width: 1224, height: 1461, alt: "Stacked bar charts" },
+      { file: "part-to-whole-02", width: 1224, height: 633, alt: "Area chart" },
+    ],
+    [
+      { file: "comparisons-01", width: 1224, height: 1382, alt: "Horizontal and vertical bar comparisons" },
+      { file: "comparisons-02", width: 1224, height: 998, alt: "Waterfall charts" },
+      { file: "part-to-whole-03", width: 1224, height: 1031, alt: "Progress bars and segmented bars" },
+      { file: "metric", width: 1224, height: 480, alt: "Bullet chart" },
+      { file: "metric-02", width: 1224, height: 528, alt: "Metric cards" },
+    ],
+  ],
+  tables: [
+    [
+      { file: "go-get-types", width: 1224, height: 1863, alt: "Go Get widget types and target indicators" },
+    ],
+    [
+      { file: "tables", width: 1224, height: 1941, alt: "Configurable tables" },
+    ],
+    [
+      { file: "tables-1", width: 1224, height: 1200, alt: "Simple tables" },
+      { file: "tables-2", width: 1224, height: 848, alt: "Matrix tables" },
+    ],
+  ],
+};
+
+interface Props {
+  name: keyof typeof galleries;
+}
+const { name } = Astro.props;
+---
+<div class="gallery">
+  {galleries[name].map(column => (
+    <div>
+      {column.map(({ file, width, height, alt }) => (
+        <img src={`/images/design-system/${file}.png`} {width} {height} {alt} loading="lazy" />
+      ))}
+    </div>
+  ))}
+</div>
+
+<style>
+  .gallery, .gallery > div {
+    display: grid;
+    align-content: start;
+    gap: 16px;
+  }
+  .gallery { margin-top: 48px; }
+  img { width: 100%; box-shadow: 0 2px 8px #0002; }
+  @media (min-width: 850px) {
+    .gallery {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      width: min(96vw, 1650px);
+      margin-inline: calc(50% - min(48vw, 825px));
+    }
+  }
+</style>
